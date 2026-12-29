@@ -92,11 +92,15 @@
     function fecharJanela(janelaId) {
         var div = document.getElementById(janelaId)
         if (div) {
+            if (div.classList.contains('f')) {
+                removerCamadaEscura()
+            }
             div.style.display = 'none'
             div.style.border = '1px solid #444'
             div.classList.remove('f')
         }
     }
+    window.fecharJanela = fecharJanela
     //------------------------------------------
     // Função para adicionar a camada escura
     function adicionarCamadaEscura(janeladeFoco) {
@@ -206,16 +210,18 @@ document.addEventListener('DOMContentLoaded', function () {
     function handleIntersection(entries, observer) {
         entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-                // Obtém o objeto dentro da janela
-                var objectElement = entry.target.querySelector('object')
-                // Carrega o conteúdo apenas se o 'data-src' estiver presente
-                var dataSrc = objectElement.getAttribute('data-src')
-                if (dataSrc) {
-                    objectElement.setAttribute('data', dataSrc)
-                    // Remove o atributo 'data-src' para evitar recarregar
-                    objectElement.removeAttribute('data-src')
+                var mediaElement = entry.target.querySelector('iframe, object')
+                if (mediaElement) {
+                    var dataSrc = mediaElement.getAttribute('data-src')
+                    if (dataSrc) {
+                        if (mediaElement.tagName === 'IFRAME') {
+                            mediaElement.setAttribute('src', dataSrc)
+                        } else {
+                            mediaElement.setAttribute('data', dataSrc)
+                        }
+                        mediaElement.removeAttribute('data-src')
+                    }
                 }
-                // Interrompe a observação após o carregamento
                 observer.unobserve(entry.target)
             }
         })
