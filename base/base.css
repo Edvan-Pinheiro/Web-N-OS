@@ -16,7 +16,7 @@ body {
     max-width: calc(100vw - 16px);
     max-height: calc(100vh - 82px);
     position: absolute;
-    top: 50%;
+    top: calc(50% - 30px);
     left: 50%;
     -webkit-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
@@ -120,8 +120,9 @@ body {
 .conteudoJanela {
     background: #363636;
     color: #fffa;
-    height: calc(100% + 10px);
+    height: 100%;
     width: 100%;
+    box-sizing: border-box;
     top: 0;
     left: 20%;
     right: 0;
@@ -132,6 +133,18 @@ body {
     scrollbar-color: #444 #363636;
     border: 1px solid#7777;
     margin: 0px
+}
+
+#tudo .conteudoJanela,
+#inf .conteudoJanela,
+#infosis .conteudoJanela,
+#conf .conteudoJanela {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#conf .conteudoJanela {
+    padding: 16px;
 }
 
 .conteudoJanela object,
@@ -287,24 +300,24 @@ zz img {
 
 zz z {
     background-color: #2229;
-    height: 155px;
+    min-height: 140px;
     margin-top: 10px;
     border-radius: 20px;
     padding: 10px;
+    box-sizing: border-box;
     text-align: justify;
-    padding: 10px;
-    width: 390px
+    width: min(390px, calc(100% - 20px))
 }
 
 zz zy {
     background-color: #0009;
-    height: 155px;
+    min-height: 140px;
     margin-top: 10px;
     border-radius: 20px;
     padding: 10px;
+    box-sizing: border-box;
     text-align: justify;
-    padding: 10px;
-    width: 390px
+    width: min(390px, calc(100% - 20px))
 }
 
 zz zy p {
@@ -323,7 +336,7 @@ zz zy h1 {
 
 zz zy strong {
     font-family: monospace;
-    margin-right: 238px;
+    margin-right: 12px;
     color: #00c3ff
 }
 /*zz-z-Fim*/
@@ -423,16 +436,37 @@ iframe {
     .janela {
         width: calc(100vw - 16px) !important;
         min-width: 0 !important;
+        min-height: 220px !important;
         max-height: calc(100vh - 84px) !important;
-        padding-left: 12px !important
+        padding-left: 8px !important;
+        padding-right: 8px !important
     }
     #tudo {
         width: calc(100vw - 24px) !important;
         height: calc(100vh - 110px) !important;
         padding-left: 0 !important
     }
+    #tudo .conteudoJanela z {
+        width: 92px;
+        padding: 6px;
+        margin: 4px;
+        border-radius: 18px
+    }
+    #tudo .conteudoJanela img {
+        width: 76px
+    }
+    zz zy h1 {
+        font-size: 10px;
+        line-height: 1.15
+    }
     .barraJanela z {
         display: none
+    }
+    .menuGlobal {
+        margin: 0 6px 0 0
+    }
+    .menuGlobal img {
+        width: 36px
     }
 }
 /*Itens Comuns fim*/

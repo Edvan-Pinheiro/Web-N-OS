@@ -76,7 +76,7 @@ p {
     margin: 0px 0px -10px 0px
 }
 
-d {
+#horario-senha {
     font-size: 30px;
     background: linear-gradient(to bottom, #167be0, #0b4d8f);
 	-webkit-background-clip: text;
@@ -112,10 +112,74 @@ audio{
 	display: none;
 }
 
-.NascaEDLogo{
+.AppLogo{
     margin: 0px 0vw 0px 0px;
 	max-width: 100px;
     height: 100px
+}
+
+@media (max-width: 720px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    header {
+        height: auto;
+        padding: 10px 14px;
+        margin: 0;
+        gap: 8px;
+    }
+    .hud #horas {
+        font-size: clamp(26px, 8vw, 44px);
+        line-height: 1.1;
+    }
+    .hud #data-atual {
+        font-size: 16px;
+        text-align: right;
+    }
+    .AppLogo {
+        max-width: 52px;
+        height: 52px;
+    }
+    main {
+        height: auto;
+        min-height: 34vh;
+        padding: 8px;
+    }
+    .panel {
+        padding: 12px 20px;
+        margin: 0;
+    }
+    h1 {
+        font-size: clamp(52px, 18vw, 120px);
+        margin: 0;
+    }
+    h2 {
+        font-size: 24px;
+    }
+    p {
+        font-size: 15px;
+        margin: 0;
+    }
+    #horario-senha {
+        font-size: 16px;
+        margin: 4px 0 0 0;
+    }
+    footer {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 6px 8px 16px 8px;
+    }
+    footer .panel {
+        padding: 8px 12px;
+    }
+    #ultimaSenhaTexto {
+        font-size: 12px;
+    }
+    .ultimaSenhaNumero {
+        font-size: 22px;
+    }
 }
 
 #horas{

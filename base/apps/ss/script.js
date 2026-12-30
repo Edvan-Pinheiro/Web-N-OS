@@ -82,7 +82,10 @@ document.addEventListener("keydown", (event) => {
 
 function playSound() {
   audio.currentTime = 0
-  audio.play()
+  const playPromise = audio.play()
+  if (playPromise && typeof playPromise.catch === "function") {
+    playPromise.catch(() => {})
+  }
 }
 
 function atualizarHoraData() {

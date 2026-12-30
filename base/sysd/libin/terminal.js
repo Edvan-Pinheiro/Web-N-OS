@@ -73,14 +73,20 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 //------------------------------------------
+function getTerminalOutput() {
+    return document.getElementById('output');
+}
+
 // Comandos e funcionalidades:
 function displayGreeting() {// oie
+    const output = getTerminalOutput();
     const greetingText = document.createElement('p');
-    greetingText.innerHTML = 'Olá! Bem-vindo ao terminal do sistema <b style="color:#09f">NascaED OS</b> interativo!<br>Obrigado por usar nosso sistema :)';
+    greetingText.innerHTML = 'Olá! Bem-vindo ao terminal do sistema <b style="color:#09f">Web-N-OS</b> interativo!<br>Obrigado por usar nosso sistema :)';
     output.appendChild(greetingText);
 }
 
 function showTime() { // horas
+    const output = getTerminalOutput();
     const timeText = document.createElement('p');
     const agora = new Date();
     const horas = String(agora.getHours()).padStart(2, '0');
@@ -92,23 +98,38 @@ function showTime() { // horas
 }
 
 function pastas() {// dir
+    const output = getTerminalOutput();
     const res = document.createElement('p');
-    res.textContent = 'N:\\usr\\nascaed\\dados\\inicio\\';
+    res.textContent = 'N:\\usr\\webnos\\dados\\inicio\\';
     res.style.color = '#fffa';
     output.appendChild(res);
 }
 
 function sysinfo() {// sobre
+    const output = getTerminalOutput();
     const infi = document.createElement('p');
-    var logo = '._..._.....................______._____<br>|.\\.|.|...................|..____|..__.\\<br>|..\\|.|.__._.___..___.__._|.|__..|.|..|.|<br>|...`.|/._`./.__|/.__/._`.|..__|.|.|..|.| - <b>OS</b><br>|.|\\..|.(_|.\\__.\\.(_|.(_|.|.|____|.|__|.|<br>|_|.\\_|\\__,_|___/\\___\\__,_|______|_____/'
-    var idioma = '<br><strong>NascaED - OS</strong> <span style="color:#fffa">v:0.0.2</span><br>' + 'Idioma do Sistema: ' + navigator.language
+    var logo = '__.......__.._.........._.._.......___..___<br>\\ \\...../ /.|.|........| \\| |...../ _ \\/ __|<br>.\\ \\/\\ / /__| |____.___| .` |.___| |_| \\__ \\<br>..\\ V  V / -_) \'_ \\___|| |\\ |___| (_) |__ \\<br>...\\_/\\_/\\___|_.__/....|_| \\_|....\\___/|___/'
+    var idioma = '<br><strong>Web-N-OS</strong> <span style="color:#fffa">v:0.0.2</span><br>' + 'Idioma do Sistema: ' + navigator.language
     var tela ='<br>Resolução da Tela: <b>' + window.innerWidth + '</b>px. por: <b>' + window.innerHeight + '</b>px.'
-    var icon = '<br><img style="width: 120px" src="./base/sysd/progs/load/ico-NascaEDOS.png">'
+    var icon = '<br><img style="width: 120px" src="./base/sysd/progs/load/ico-webnos-info.png">'
     infi.innerHTML = logo + icon + idioma + tela
     output.appendChild(infi);
 }
 
 function telaG() { // big
+    const output = getTerminalOutput();
+    const isFs = document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement;
+    if (isFs) {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+        }
+        const msgExit = document.createElement('p');
+        msgExit.textContent = 'Modo janela restaurado.';
+        output.appendChild(msgExit);
+        return;
+    }
     const element = document.documentElement
     if (element.requestFullscreen) {
         element.requestFullscreen()
@@ -125,15 +146,20 @@ function telaG() { // big
 }
 
 function sairT() { // sair
+    const output = getTerminalOutput();
     const msg = document.createElement('div');
     output.innerHTML = '';
-    msg.innerHTML = 'Bem-vindo ao terminal <strong>NascaED OS</strong>! Digite um comando.'
+    msg.innerHTML = 'Bem-vindo ao terminal <strong>Web-N-OS</strong>! Digite um comando.'
     output.appendChild(msg);
-    var div = document.getElementById('Terminal')
-    if (div) {
-        div.style.display = 'none'
-        div.style.border = '1px solid #444'
-        div.classList.remove('f')
+    if (typeof window.fecharJanela === 'function') {
+        window.fecharJanela('Terminal')
+    } else {
+        var div = document.getElementById('Terminal')
+        if (div) {
+            div.style.display = 'none'
+            div.style.border = '1px solid #444'
+            div.classList.remove('f')
+        }
     }
     
 }
